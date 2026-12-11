@@ -1,4 +1,5 @@
 import {
+  ArrowRightIcon,
   BinocularsIcon,
   BookOpenTextIcon,
   DatabaseZapIcon,
@@ -48,64 +49,66 @@ export default function HomePage() {
           <h1 className="bg-linear-to-r from-sky-950 to-sky-700 bg-clip-text text-center text-4xl font-semibold text-pretty text-transparent capitalize lg:text-6xl">
             SEO Tools For Everyone
           </h1>
-          <p className="mt-4 max-w-250 text-center text-base font-medium text-balance text-black/60 lg:text-xl">
-            <b className="font-semibold text-sky-950">Open-source</b> SEO tools
+          <div className="mx-auto mt-4 h-1 w-full max-w-60 rounded-full bg-linear-to-r from-sky-950 to-sky-700"></div>
+          <p className="mt-6 max-w-250 text-center text-base font-medium text-balance text-black/60 lg:text-xl">
+            <b className="font-semibold text-black/80">Open-source</b> SEO tools
             for everyone, powered by{" "}
-            <b className="font-semibold text-sky-950">DataForSEO</b>.
+            <b className="font-semibold text-black/80">DataForSEO</b>.
             <span className="mt-1 hidden lg:block"></span>
             <span className="ml-1 lg:ml-0">
               Pay only for{" "}
-              <b className="font-semibold text-sky-950">what you use</b>, with{" "}
-              <b className="font-semibold text-sky-950">unrestricted access</b>{" "}
+              <b className="font-semibold text-black/80">what you use</b>, with{" "}
+              <b className="font-semibold text-black/80">unrestricted access</b>{" "}
               to SEO data.
             </span>
             <span className="mt-1 hidden lg:block"></span>
             <span className="ml-1 lg:ml-0">
-              Stop <b className="font-semibold text-sky-950">overpaying</b> for
+              Stop <b className="font-semibold text-black/80">overpaying</b> for
               SEO tools{" "}
-              <b className="font-semibold text-sky-950">every month</b>. Only
-              pay for <b className="font-semibold text-sky-950">what you use</b>
-              .
+              <b className="font-semibold text-black/80">every month</b>. Only
+              pay for{" "}
+              <b className="font-semibold text-black/80">what you use</b>.
             </span>
           </p>
         </div>
         <div className="mt-5 flex flex-wrap items-center justify-center gap-2 px-4">
-          <div className="flex w-full items-center gap-2 overflow-hidden rounded-md border-2 border-b-3 border-slate-200 bg-white pr-2 md:w-fit">
-            <div className="flex h-10 w-10 items-center justify-center bg-sky-950/10">
-              <TelescopeIcon size={20} className="text-sky-950" />
+          <div className="flex w-full items-center gap-3 overflow-hidden rounded-md border-2 border-b-3 border-slate-200 bg-white pr-3 md:w-fit">
+            <div className="flex h-10 w-10 items-center justify-center bg-slate-100">
+              <TelescopeIcon size={22} className="text-sky-950" />
             </div>
             <span className="text-sm font-medium text-sky-950 md:text-base">
               Keyword Research
             </span>
           </div>
-          <div className="flex w-full items-center gap-2 overflow-hidden rounded-md border-2 border-b-3 border-slate-200 bg-white pr-2 md:w-fit">
-            <div className="flex h-10 w-10 items-center justify-center bg-sky-950/10">
-              <BinocularsIcon size={20} className="text-sky-950" />
+          <div className="flex w-full items-center gap-3 overflow-hidden rounded-md border-2 border-b-3 border-slate-200 bg-white pr-3 md:w-fit">
+            <div className="flex h-10 w-10 items-center justify-center bg-slate-100">
+              <BinocularsIcon size={22} className="text-sky-950" />
             </div>
             <span className="text-sm font-medium text-sky-950 md:text-base">
               Competitive Research
             </span>
           </div>
-          <div className="flex w-full items-center gap-2 overflow-hidden rounded-md border-2 border-b-3 border-slate-200 bg-white pr-2 md:w-fit">
-            <div className="flex h-10 w-10 items-center justify-center bg-sky-950/10">
-              <LinkIcon size={20} className="text-sky-950" />
+          <div className="flex w-full items-center gap-3 overflow-hidden rounded-md border-2 border-b-3 border-slate-200 bg-white pr-3 md:w-fit">
+            <div className="flex h-10 w-10 items-center justify-center bg-slate-100">
+              <LinkIcon size={22} className="text-sky-950" />
             </div>
             <span className="text-sm font-medium text-sky-950 md:text-base">
               Backlink Research
             </span>
           </div>
         </div>
-        <div className="mt-6 flex items-center justify-center gap-3">
+        <div className="mt-6 flex items-stretch justify-center gap-3">
           <Link
             href="/tools"
-            className="flex items-center gap-1 rounded-md border-2 border-b-3 border-black/80 bg-sky-950 px-4 py-2 text-sm font-medium text-white transition hover:scale-105 active:scale-95 lg:text-base"
+            className="flex min-w-40 items-center justify-center gap-1.5 rounded-md border border-b-2 border-black/80 bg-sky-950 px-4 py-3 text-sm font-medium text-white transition hover:scale-105 active:scale-95 lg:text-base"
           >
             Get Started
+            <ArrowRightIcon size={20} />
           </Link>
           <Link
             href="https://github.com/nitishkgupta/seotoolsuite"
             target="_blank"
-            className="flex items-center gap-1 rounded-md border-2 border-b-3 border-sky-950 bg-white px-4 py-2 text-sm font-medium text-sky-950 transition hover:scale-105 active:scale-95 lg:text-base"
+            className="flex items-center justify-center gap-1.5 rounded-md border border-b-2 border-sky-950 bg-white px-4 py-3 text-sm font-medium text-sky-950 transition hover:scale-105 active:scale-95 lg:text-base"
           >
             <Image
               src="/assets/images/github-icon.svg"
@@ -117,7 +120,7 @@ export default function HomePage() {
             GitHub
           </Link>
         </div>
-        <div className="relative mx-auto mt-8 w-fit rounded-t-md border-t-2 border-r-2 border-l-2 border-slate-200 bg-slate-100 px-2 pt-2 lg:px-4 lg:pt-4">
+        <div className="relative mx-auto my-8 w-fit rounded-md bg-linear-to-r from-sky-950 to-sky-700 p-4 lg:p-6">
           <video
             autoPlay
             muted
@@ -125,7 +128,7 @@ export default function HomePage() {
             playsInline
             preload="auto"
             controls
-            className="mx-auto w-full max-w-300 rounded-t-md border-t-2 border-r-2 border-l-2 border-slate-200"
+            className="mx-auto w-full max-w-300 rounded-md"
           >
             <source
               src="/assets/videos/tools-recording.webm"
@@ -140,7 +143,7 @@ export default function HomePage() {
           <h2 className="text-3xl font-semibold text-sky-950 lg:text-4xl">
             Why Use SEOToolSuite?
           </h2>
-          <p className="mt-3 max-w-225 text-base font-medium text-pretty text-black/60 lg:text-lg">
+          <p className="mt-5 max-w-225 text-base font-medium text-pretty text-black/60 lg:text-lg">
             An <b className="font-semibold">open-source alternative</b> to
             Ahrefs, SEMrush, and others. Pay only for{" "}
             <b className="font-semibold">what you use</b>, no{" "}
@@ -151,7 +154,7 @@ export default function HomePage() {
             <b className="font-semibold">1$ credits</b>.
           </p>
           <div className="mt-6 grid w-full grid-cols-1 items-stretch justify-start gap-2 md:grid-cols-2 lg:grid-cols-3 lg:gap-4">
-            <div className="flex w-full flex-col items-start gap-3 rounded-md border-2 border-b-3 border-slate-200 p-3 transition hover:bg-slate-100 lg:p-5">
+            <div className="flex w-full flex-col items-start gap-3 rounded-md border-2 border-b-3 border-slate-200 bg-slate-100 p-3 transition lg:p-5">
               <div className="flex w-full items-center gap-2 text-black/80">
                 <div className="rounded-md bg-sky-950 p-2.5 text-white">
                   <WalletIcon
@@ -168,7 +171,7 @@ export default function HomePage() {
                 hidden charges. Credits never expire.
               </div>
             </div>
-            <div className="flex w-full flex-col items-start gap-3 rounded-md border-2 border-b-3 border-slate-200 p-3 transition hover:bg-slate-100 lg:p-5">
+            <div className="flex w-full flex-col items-start gap-3 rounded-md border-2 border-b-3 border-slate-200 bg-slate-100 p-3 transition lg:p-5">
               <div className="flex w-full items-center gap-2 text-black/80">
                 <div className="rounded-md bg-sky-950 p-2.5 text-white">
                   <InfinityIcon
@@ -185,7 +188,7 @@ export default function HomePage() {
                 rows you can access.
               </div>
             </div>
-            <div className="flex w-full flex-col items-start gap-3 rounded-md border-2 border-b-3 border-slate-200 p-3 transition hover:bg-slate-100 lg:p-5">
+            <div className="flex w-full flex-col items-start gap-3 rounded-md border-2 border-b-3 border-slate-200 bg-slate-100 p-3 transition lg:p-5">
               <div className="flex w-full items-center gap-2 text-black/80">
                 <div className="rounded-md bg-sky-950 p-2.5 text-white">
                   <DatabaseZapIcon
@@ -201,7 +204,7 @@ export default function HomePage() {
                 Cache results to save costs and get faster responses.
               </div>
             </div>
-            <div className="flex w-full flex-col items-start gap-3 rounded-md border-2 border-b-3 border-slate-200 p-3 transition hover:bg-slate-100 lg:p-5">
+            <div className="flex w-full flex-col items-start gap-3 rounded-md border-2 border-b-3 border-slate-200 bg-slate-100 p-3 transition lg:p-5">
               <div className="flex w-full items-center gap-2 text-black/80">
                 <div className="rounded-md bg-sky-950 p-2.5 text-white">
                   <ScaleIcon
@@ -217,7 +220,7 @@ export default function HomePage() {
                 Codebase completely open-sourced under the MIT license.
               </div>
             </div>
-            <div className="flex w-full flex-col items-start gap-3 rounded-md border-2 border-b-3 border-slate-200 p-3 transition hover:bg-slate-100 lg:p-5">
+            <div className="flex w-full flex-col items-start gap-3 rounded-md border-2 border-b-3 border-slate-200 bg-slate-100 p-3 transition lg:p-5">
               <div className="flex w-full items-center gap-2 text-black/80">
                 <div className="rounded-md bg-sky-950 p-2.5 text-white">
                   <SmilePlusIcon
@@ -234,7 +237,7 @@ export default function HomePage() {
                 meaningful charts.
               </div>
             </div>
-            <div className="flex w-full flex-col items-start gap-3 rounded-md border-2 border-b-3 border-slate-200 p-3 transition hover:bg-slate-100 lg:p-5">
+            <div className="flex w-full flex-col items-start gap-3 rounded-md border-2 border-b-3 border-slate-200 bg-slate-100 p-3 transition lg:p-5">
               <div className="flex w-full items-center gap-2 text-black/80">
                 <div className="rounded-md bg-sky-950 p-2.5 text-white">
                   <LockIcon
@@ -258,7 +261,7 @@ export default function HomePage() {
           <h2 className="text-3xl font-semibold text-sky-950 lg:text-4xl">
             Powered by DataForSEO
           </h2>
-          <p className="mt-3 max-w-225 text-base font-medium text-pretty text-black/60 lg:text-lg">
+          <p className="mt-5 max-w-225 text-base font-medium text-pretty text-black/60 lg:text-lg">
             DataForSEO is the leading provider of SEO data and APIs. With over{" "}
             <b className="font-semibold">7 billion</b> keywords in the database,
             it is one of the best openly available SEO data provider.
@@ -326,16 +329,16 @@ export default function HomePage() {
               <div className="mt-1 mb-2 px-2 text-sm font-semibold text-black/70">
                 - DataForSEO API Required.
               </div>
-              <div className="mt-0 flex items-center gap-3 p-2">
+              <div className="mt-0 flex items-stretch gap-3 p-2">
                 <Link
                   href="/tool/keyword-research/overview"
-                  className="block w-fit rounded-md border-2 border-b-3 border-black/80 bg-sky-950 px-4 py-2 text-sm font-medium text-white transition hover:scale-105 active:scale-95 lg:text-lg"
+                  className="block w-fit rounded-md border border-b-2 border-black/80 bg-sky-950 px-4 py-2 text-sm font-medium text-white transition hover:scale-105 active:scale-95 lg:text-lg"
                 >
                   Access Tool
                 </Link>
                 <Link
                   href="/features/keyword-overview"
-                  className="flex items-center gap-1 rounded-md border-2 border-b-3 border-sky-950 bg-white px-4 py-2 text-sm font-medium text-sky-950 transition hover:scale-105 active:scale-95 lg:text-base"
+                  className="flex items-center gap-1 rounded-md border border-b-2 border-sky-950 bg-white px-4 py-2 text-sm font-medium text-sky-950 transition hover:scale-105 active:scale-95 lg:text-base"
                 >
                   Learn More
                 </Link>
@@ -390,16 +393,16 @@ export default function HomePage() {
               <div className="mt-1 mb-2 px-2 text-sm font-semibold text-black/70">
                 - DataForSEO API Required.
               </div>
-              <div className="mt-0 flex items-center gap-3 p-2">
+              <div className="mt-0 flex items-stretch gap-3 p-2">
                 <Link
                   href="/tool/keyword-research/suggestions"
-                  className="block w-fit rounded-md border-2 border-b-3 border-black/80 bg-sky-950 px-4 py-2 text-sm font-medium text-white transition hover:scale-105 active:scale-95 lg:text-lg"
+                  className="block w-fit rounded-md border border-b-2 border-black/80 bg-sky-950 px-4 py-2 text-sm font-medium text-white transition hover:scale-105 active:scale-95 lg:text-lg"
                 >
                   Access Tool
                 </Link>
                 <Link
                   href="/features/keyword-suggestions"
-                  className="flex items-center gap-1 rounded-md border-2 border-b-3 border-sky-950 bg-white px-4 py-2 text-sm font-medium text-sky-950 transition hover:scale-105 active:scale-95 lg:text-base"
+                  className="flex items-center gap-1 rounded-md border border-b-2 border-sky-950 bg-white px-4 py-2 text-sm font-medium text-sky-950 transition hover:scale-105 active:scale-95 lg:text-base"
                 >
                   Learn More
                 </Link>
@@ -453,16 +456,16 @@ export default function HomePage() {
               <div className="mt-1 mb-2 px-2 text-sm font-semibold text-black/70">
                 - DataForSEO API Required.
               </div>
-              <div className="mt-0 flex items-center gap-3 p-2">
+              <div className="mt-0 flex items-stretch gap-3 p-2">
                 <Link
                   href="/tool/keyword-research/ideas"
-                  className="block w-fit rounded-md border-2 border-b-3 border-black/80 bg-sky-950 px-4 py-2 text-sm font-medium text-white transition hover:scale-105 active:scale-95 lg:text-lg"
+                  className="block w-fit rounded-md border border-b-2 border-black/80 bg-sky-950 px-4 py-2 text-sm font-medium text-white transition hover:scale-105 active:scale-95 lg:text-lg"
                 >
                   Access Tool
                 </Link>
                 <Link
                   href="/features/keyword-ideas"
-                  className="flex items-center gap-1 rounded-md border-2 border-b-3 border-sky-950 bg-white px-4 py-2 text-sm font-medium text-sky-950 transition hover:scale-105 active:scale-95 lg:text-base"
+                  className="flex items-center gap-1 rounded-md border border-b-2 border-sky-950 bg-white px-4 py-2 text-sm font-medium text-sky-950 transition hover:scale-105 active:scale-95 lg:text-base"
                 >
                   Learn More
                 </Link>
@@ -516,16 +519,16 @@ export default function HomePage() {
               <div className="mt-1 mb-2 px-2 text-sm font-semibold text-black/70">
                 - Free To Use, No API Required.
               </div>
-              <div className="mt-0 flex items-center gap-3 p-2">
+              <div className="mt-0 flex items-stretch gap-3 p-2">
                 <Link
                   href="/tool/keyword-research/autocomplete"
-                  className="block w-fit rounded-md border-2 border-b-3 border-black/80 bg-sky-950 px-4 py-2 text-sm font-medium text-white transition hover:scale-105 active:scale-95 lg:text-lg"
+                  className="block w-fit rounded-md border border-b-2 border-black/80 bg-sky-950 px-4 py-2 text-sm font-medium text-white transition hover:scale-105 active:scale-95 lg:text-lg"
                 >
                   Access Tool
                 </Link>
                 <Link
                   href="/features/keyword-autocomplete"
-                  className="flex items-center gap-1 rounded-md border-2 border-b-3 border-sky-950 bg-white px-4 py-2 text-sm font-medium text-sky-950 transition hover:scale-105 active:scale-95 lg:text-base"
+                  className="flex items-center gap-1 rounded-md border border-b-2 border-sky-950 bg-white px-4 py-2 text-sm font-medium text-sky-950 transition hover:scale-105 active:scale-95 lg:text-base"
                 >
                   Learn More
                 </Link>
@@ -590,16 +593,16 @@ export default function HomePage() {
               <div className="mt-1 mb-2 px-2 text-sm font-semibold text-black/70">
                 - DataForSEO API Required.
               </div>
-              <div className="mt-0 flex items-center gap-3 p-2">
+              <div className="mt-0 flex items-stretch gap-3 p-2">
                 <Link
                   href="/tool/competitive-research/overview"
-                  className="block w-fit rounded-md border-2 border-b-3 border-black/80 bg-sky-950 px-4 py-2 text-sm font-medium text-white transition hover:scale-105 active:scale-95 lg:text-lg"
+                  className="block w-fit rounded-md border border-b-2 border-black/80 bg-sky-950 px-4 py-2 text-sm font-medium text-white transition hover:scale-105 active:scale-95 lg:text-lg"
                 >
                   Access Tool
                 </Link>
                 <Link
                   href="/features/traffic-overview"
-                  className="flex items-center gap-1 rounded-md border-2 border-b-3 border-sky-950 bg-white px-4 py-2 text-sm font-medium text-sky-950 transition hover:scale-105 active:scale-95 lg:text-base"
+                  className="flex items-center gap-1 rounded-md border border-b-2 border-sky-950 bg-white px-4 py-2 text-sm font-medium text-sky-950 transition hover:scale-105 active:scale-95 lg:text-base"
                 >
                   Learn More
                 </Link>
@@ -654,16 +657,16 @@ export default function HomePage() {
               <div className="mt-1 mb-2 px-2 text-sm font-semibold text-black/70">
                 - DataForSEO API Required.
               </div>
-              <div className="mt-0 flex items-center gap-3 p-2">
+              <div className="mt-0 flex items-stretch gap-3 p-2">
                 <Link
                   href="/tool/competitive-research/keywords"
-                  className="block w-fit rounded-md border-2 border-b-3 border-black/80 bg-sky-950 px-4 py-2 text-sm font-medium text-white transition hover:scale-105 active:scale-95 lg:text-lg"
+                  className="block w-fit rounded-md border border-b-2 border-black/80 bg-sky-950 px-4 py-2 text-sm font-medium text-white transition hover:scale-105 active:scale-95 lg:text-lg"
                 >
                   Access Tool
                 </Link>
                 <Link
                   href="/features/ranked-keywords"
-                  className="flex items-center gap-1 rounded-md border-2 border-b-3 border-sky-950 bg-white px-4 py-2 text-sm font-medium text-sky-950 transition hover:scale-105 active:scale-95 lg:text-base"
+                  className="flex items-center gap-1 rounded-md border border-b-2 border-sky-950 bg-white px-4 py-2 text-sm font-medium text-sky-950 transition hover:scale-105 active:scale-95 lg:text-base"
                 >
                   Learn More
                 </Link>
@@ -718,16 +721,16 @@ export default function HomePage() {
               <div className="mt-1 mb-2 px-2 text-sm font-semibold text-black/70">
                 - DataForSEO API Required.
               </div>
-              <div className="mt-0 flex items-center gap-3 p-2">
+              <div className="mt-0 flex items-stretch gap-3 p-2">
                 <Link
                   href="/tool/competitive-research/pages"
-                  className="block w-fit rounded-md border-2 border-b-3 border-black/80 bg-sky-950 px-4 py-2 text-sm font-medium text-white transition hover:scale-105 active:scale-95 lg:text-lg"
+                  className="block w-fit rounded-md border border-b-2 border-black/80 bg-sky-950 px-4 py-2 text-sm font-medium text-white transition hover:scale-105 active:scale-95 lg:text-lg"
                 >
                   Access Tool
                 </Link>
                 <Link
                   href="/features/top-pages"
-                  className="flex items-center gap-1 rounded-md border-2 border-b-3 border-sky-950 bg-white px-4 py-2 text-sm font-medium text-sky-950 transition hover:scale-105 active:scale-95 lg:text-base"
+                  className="flex items-center gap-1 rounded-md border border-b-2 border-sky-950 bg-white px-4 py-2 text-sm font-medium text-sky-950 transition hover:scale-105 active:scale-95 lg:text-base"
                 >
                   Learn More
                 </Link>
@@ -792,16 +795,16 @@ export default function HomePage() {
               <div className="mt-1 mb-2 px-2 text-sm font-semibold text-black/70">
                 - DataForSEO API Required.
               </div>
-              <div className="mt-0 flex items-center gap-3 p-2">
+              <div className="mt-0 flex items-stretch gap-3 p-2">
                 <Link
                   href="/tool/backlink-research/backlinks"
-                  className="block w-fit rounded-md border-2 border-b-3 border-black/80 bg-sky-950 px-4 py-2 text-sm font-medium text-white transition hover:scale-105 active:scale-95 lg:text-lg"
+                  className="block w-fit rounded-md border border-b-2 border-black/80 bg-sky-950 px-4 py-2 text-sm font-medium text-white transition hover:scale-105 active:scale-95 lg:text-lg"
                 >
                   Access Tool
                 </Link>
                 <Link
                   href="/features/backlink-checker"
-                  className="flex items-center gap-1 rounded-md border-2 border-b-3 border-sky-950 bg-white px-4 py-2 text-sm font-medium text-sky-950 transition hover:scale-105 active:scale-95 lg:text-base"
+                  className="flex items-center gap-1 rounded-md border border-b-2 border-sky-950 bg-white px-4 py-2 text-sm font-medium text-sky-950 transition hover:scale-105 active:scale-95 lg:text-base"
                 >
                   Learn More
                 </Link>
@@ -855,16 +858,16 @@ export default function HomePage() {
               <div className="mt-1 mb-2 px-2 text-sm font-semibold text-black/70">
                 - Free To Use, No API Required.
               </div>
-              <div className="mt-0 flex items-center gap-3 p-2">
+              <div className="mt-0 flex items-stretch gap-3 p-2">
                 <Link
                   href="/tool/backlink-research/bulk-dr-checker"
-                  className="block w-fit rounded-md border-2 border-b-3 border-black/80 bg-sky-950 px-4 py-2 text-sm font-medium text-white transition hover:scale-105 active:scale-95 lg:text-lg"
+                  className="block w-fit rounded-md border border-b-2 border-black/80 bg-sky-950 px-4 py-2 text-sm font-medium text-white transition hover:scale-105 active:scale-95 lg:text-lg"
                 >
                   Access Tool
                 </Link>
                 <Link
                   href="/features/bulk-dr-checker"
-                  className="flex items-center gap-1 rounded-md border-2 border-b-3 border-sky-950 bg-white px-4 py-2 text-sm font-medium text-sky-950 transition hover:scale-105 active:scale-95 lg:text-base"
+                  className="flex items-center gap-1 rounded-md border border-b-2 border-sky-950 bg-white px-4 py-2 text-sm font-medium text-sky-950 transition hover:scale-105 active:scale-95 lg:text-base"
                 >
                   Learn More
                 </Link>

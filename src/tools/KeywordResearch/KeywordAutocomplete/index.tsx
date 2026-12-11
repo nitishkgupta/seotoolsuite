@@ -624,8 +624,6 @@ const KeywordAutocompleteTool = ({
               <div className="max-h-full overflow-auto p-4">
                 <DataGrid
                   apiRef={dataGridRef}
-                  showCellVerticalBorder
-                  showColumnVerticalBorder
                   columns={tableColumns}
                   initialState={dataGridInitialState}
                   showToolbar
@@ -634,6 +632,11 @@ const KeywordAutocompleteTool = ({
                   onPaginationModelChange={onDataGridPaginationModelChange}
                   checkboxSelection
                   slotProps={dataGridSlotProps}
+                  getRowClassName={(params) =>
+                    params.indexRelativeToCurrentPage % 2 === 0
+                      ? ""
+                      : "bg-black/2"
+                  }
                 />
               </div>
             </div>

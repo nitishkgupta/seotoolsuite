@@ -829,7 +829,7 @@ function SettingsComponent() {
                 <DatabaseIcon size={24} />
                 DataForSEO API (BYOK)
               </h2>
-              <div className="flex items-center gap-2">
+              <div className="flex items-stretch gap-2">
                 <Tooltip content="Tutorial">
                   <button
                     onClick={() => setDFSTutorialShown(!dfsTutorialShown)}
@@ -990,7 +990,7 @@ function SettingsComponent() {
                 <DatabaseZapIcon size={24} />
                 Upstash Redis (Caching)
               </h2>
-              <div className="flex items-center gap-2">
+              <div className="flex items-stretch gap-2">
                 <Tooltip content="Tutorial">
                   <button
                     onClick={() => {

@@ -483,7 +483,7 @@ const BacklinkCheckerTool = ({
         renderCell: (params) => (
           <div className="flex w-full flex-row gap-2 py-2.5">
             <div className="flex shrink-0 translate-y-1 flex-col gap-2">
-              <div className="search-intent-badge rounded-md border border-b-2 border-sky-950/40 p-1">
+              <div>
                 <img
                   src={`https://www.google.com/s2/favicons?domain=${params.row.domain_from}&sz=128`}
                   loading="lazy"
@@ -507,11 +507,18 @@ const BacklinkCheckerTool = ({
                   target="_blank"
                   rel="nofollow"
                   className="block w-fit max-w-full overflow-hidden text-xs text-nowrap text-ellipsis text-black/80"
-                >
-                  {params.row.url_from
-                    .replace("https://", "")
-                    .replace("http://", "")}
-                </a>
+                  dangerouslySetInnerHTML={{
+                    __html: `
+                        ${params.row.url_from
+                          .replace("https://", "")
+                          .replace("http://", "")
+                          .replace(
+                            params.row.domain_from,
+                            `<span class="text-black">${params.row.domain_from}</span>`,
+                          )}
+                      `,
+                  }}
+                ></a>
               </Tooltip>
               <div className="mt-1 flex flex-wrap items-center gap-1">
                 {params.row.is_new && (
@@ -684,7 +691,7 @@ const BacklinkCheckerTool = ({
         maxWidth: 80,
         resizable: false,
         align: "center",
-        headerAlign: "left",
+        headerAlign: "center",
         valueGetter: (_, row) => row.domain_from_rank ?? null,
         renderCell: (params) => (
           <>
@@ -719,7 +726,7 @@ const BacklinkCheckerTool = ({
         maxWidth: 80,
         resizable: false,
         align: "center",
-        headerAlign: "left",
+        headerAlign: "center",
         valueGetter: (_, row) => row.page_from_rank ?? null,
         renderCell: (params) => (
           <>
@@ -1055,8 +1062,6 @@ const BacklinkCheckerTool = ({
             </div>
             <div className="max-h-full overflow-auto p-4">
               <DataGrid
-                showCellVerticalBorder
-                showColumnVerticalBorder
                 rows={data.backlinks}
                 columns={tableColumns}
                 initialState={dataGridInitialState}
@@ -1066,6 +1071,11 @@ const BacklinkCheckerTool = ({
                 onPaginationModelChange={onDataGridPaginationModelChange}
                 checkboxSelection
                 slotProps={dataGridSlotProps}
+                getRowClassName={(params) =>
+                  params.indexRelativeToCurrentPage % 2 === 0
+                    ? ""
+                    : "bg-black/2"
+                }
               />
               <div className="mt-4 w-full text-center text-base text-black/70">
                 Showing {offset + 1}-{offset + data.backlinks.length} results of{" "}

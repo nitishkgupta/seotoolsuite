@@ -43,6 +43,8 @@ import {
   RefreshCwIcon,
   TelescopeIcon,
   TextSearchIcon,
+  TrendingDownIcon,
+  TrendingUpIcon,
 } from "lucide-react";
 import { getDifficultyColor, getDifficultyText } from "@/utils/difficulty";
 import { trackUmamiEvent } from "@/utils/umami";
@@ -497,22 +499,31 @@ const KeywordSuggestionsTool = ({
         field: "searchIntent",
         headerName: "Intent",
         description: "Search Intent",
-        type: "string",
+        type: "singleSelect",
+        valueOptions: [
+          "Informational",
+          "Navigational",
+          "Commercial",
+          "Transactional",
+        ],
         display: "flex",
         flex: 1,
         minWidth: 80,
         maxWidth: 80,
         resizable: false,
-        align: "left",
-        headerAlign: "left",
-        valueGetter: (_, row) => row.search_intent_info.main_intent,
+        align: "center",
+        headerAlign: "center",
+        valueGetter: (_, row) =>
+          row?.search_intent_info?.main_intent
+            ? `${row.search_intent_info.main_intent.charAt(0).toUpperCase() + row.search_intent_info.main_intent.slice(1)}`
+            : null,
         renderCell: (params) => (
           <>
             {typeof params?.value !== "string" ? (
               <div>N/A</div>
             ) : (
-              <div className="search-intent-badge flex w-full min-w-8 items-center justify-center rounded-md border border-b-2 border-sky-950/40 px-3 py-2">
-                {params.value === "informational" && (
+              <div>
+                {params.value === "Informational" && (
                   <Tooltip
                     content={
                       <div className="flex flex-col gap-1 p-1">
@@ -527,7 +538,7 @@ const KeywordSuggestionsTool = ({
                     <InfoIcon size={18} />
                   </Tooltip>
                 )}
-                {params.value === "navigational" && (
+                {params.value === "Navigational" && (
                   <Tooltip
                     content={
                       <div className="flex flex-col gap-1 p-1">
@@ -541,7 +552,7 @@ const KeywordSuggestionsTool = ({
                     <NavigationIcon size={18} />
                   </Tooltip>
                 )}
-                {params.value === "commercial" && (
+                {params.value === "Commercial" && (
                   <Tooltip
                     content={
                       <div className="flex flex-col gap-1 p-1">
@@ -556,7 +567,7 @@ const KeywordSuggestionsTool = ({
                     <BinocularsIcon size={18} />
                   </Tooltip>
                 )}
-                {params.value === "transactional" && (
+                {params.value === "Transactional" && (
                   <Tooltip
                     content={
                       <div className="flex flex-col gap-1 p-1">
@@ -592,23 +603,26 @@ const KeywordSuggestionsTool = ({
             {typeof params?.value !== "number" ? (
               <div>N/A</div>
             ) : (
-              <div className="flex flex-row flex-wrap items-center gap-1 py-2">
+              <div className="flex flex-row flex-wrap items-center gap-2 py-2">
                 {params.value.toLocaleString(navigator.language)}
                 {typeof params?.row?.keyword_info?.search_volume_trend
                   ?.yearly === "number" &&
                 params.row.keyword_info.search_volume_trend.yearly !== 0 ? (
                   <Tooltip content="Search Volume Trend (Yearly)">
-                    <span
-                      className={`text-xs ${params.row.keyword_info.search_volume_trend.yearly > 0 ? "text-green-500" : "text-red-500"}`}
+                    <div
+                      className={`flex flex-wrap items-center gap-1 text-xs ${params.row.keyword_info.search_volume_trend.yearly > 0 ? "text-green-700/80" : "text-red-700/80"}`}
                     >
-                      {params.row.keyword_info.search_volume_trend.yearly > 0
-                        ? "+"
-                        : ""}
-                      {params.row.keyword_info.search_volume_trend.yearly.toLocaleString(
-                        navigator.language,
+                      {params.row.keyword_info.search_volume_trend.yearly >
+                      0 ? (
+                        <TrendingUpIcon size={14} />
+                      ) : (
+                        <TrendingDownIcon size={14} />
                       )}
+                      {params.row.keyword_info.search_volume_trend.yearly
+                        .toLocaleString(navigator.language)
+                        .replace("-", "")}
                       %
-                    </span>
+                    </div>
                   </Tooltip>
                 ) : (
                   ""
@@ -800,7 +814,7 @@ const KeywordSuggestionsTool = ({
         description: "SEO Difficulty",
         type: "number",
         align: "center",
-        headerAlign: "left",
+        headerAlign: "center",
         display: "flex",
         flex: 1,
         minWidth: 64,
@@ -1078,8 +1092,6 @@ const KeywordSuggestionsTool = ({
             </div>
             <div className="max-h-full overflow-auto p-4">
               <DataGrid
-                showCellVerticalBorder
-                showColumnVerticalBorder
                 rows={data}
                 columns={tableColumns}
                 initialState={dataGridInitialState}
@@ -1089,6 +1101,11 @@ const KeywordSuggestionsTool = ({
                 onPaginationModelChange={onDataGridPaginationModelChange}
                 checkboxSelection
                 slotProps={dataGridSlotProps}
+                getRowClassName={(params) =>
+                  params.indexRelativeToCurrentPage % 2 === 0
+                    ? ""
+                    : "bg-black/2"
+                }
               />
               <div className="mt-4 w-full text-center text-base text-black/70">
                 Showing {offset + 1}-{offset + data.length} results of{" "}

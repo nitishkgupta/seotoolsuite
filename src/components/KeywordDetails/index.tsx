@@ -14,7 +14,9 @@ import {
   Navigation,
   SearchIcon,
   Target,
+  TrendingDownIcon,
   TrendingUp,
+  TrendingUpIcon,
 } from "lucide-react";
 import { getDifficultyColor, getDifficultyText } from "@/utils/difficulty";
 import { Tooltip } from "@heroui/react";
@@ -148,17 +150,19 @@ const KeywordDetails = ({
               )}
               {keywordData?.keyword_info?.search_volume_trend.yearly ? (
                 <Tooltip content="Search Volume Trend (Yearly)">
-                  <span
-                    className={`text-xs font-medium ${keywordData.keyword_info.search_volume_trend.yearly > 0 ? "text-green-500" : "text-red-500"}`}
+                  <div
+                    className={`flex flex-wrap items-center gap-1 text-xs font-medium ${keywordData.keyword_info.search_volume_trend.yearly > 0 ? "text-green-700" : "text-red-700"}`}
                   >
-                    {keywordData.keyword_info.search_volume_trend.yearly > 0
-                      ? "+"
-                      : ""}
-                    {keywordData.keyword_info.search_volume_trend.yearly.toLocaleString(
-                      navigator.language,
+                    {keywordData.keyword_info.search_volume_trend.yearly > 0 ? (
+                      <TrendingUpIcon size={14} />
+                    ) : (
+                      <TrendingDownIcon size={14} />
                     )}
+                    {keywordData.keyword_info.search_volume_trend.yearly
+                      .toLocaleString(navigator.language)
+                      .replace("-", "")}
                     %
-                  </span>
+                  </div>
                 </Tooltip>
               ) : (
                 ""

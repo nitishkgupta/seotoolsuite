@@ -39,6 +39,7 @@ import {
   TargetIcon,
   TelescopeIcon,
   TextSearchIcon,
+  TrendingDownIcon,
   TrendingUpIcon,
   UsersIcon,
 } from "lucide-react";
@@ -592,21 +593,25 @@ const KeywordOverviewTool = ({
                 <TrendingUpIcon size={18} />
                 Volume
               </div>
-              <div className="mt-4 flex flex-wrap items-center gap-1">
+              <div className="mt-4 flex flex-wrap items-center gap-2">
                 <span className="text-xl lg:text-3xl">
                   {data.searchVolume.toLocaleString(navigator.language)}
                 </span>
                 {data.searchVolumeTrend?.yearly ? (
                   <Tooltip content="Search Volume Trend (Yearly)">
-                    <span
-                      className={`text-sm font-medium ${data.searchVolumeTrend.yearly > 0 ? "text-green-500" : "text-red-500"}`}
+                    <div
+                      className={`flex flex-wrap items-center gap-1 text-sm font-medium ${data.searchVolumeTrend.yearly > 0 ? "text-green-700" : "text-red-700"}`}
                     >
-                      {data.searchVolumeTrend.yearly > 0 ? "+" : ""}
-                      {data.searchVolumeTrend.yearly.toLocaleString(
-                        navigator.language,
+                      {data.searchVolumeTrend.yearly > 0 ? (
+                        <TrendingUpIcon size={16} />
+                      ) : (
+                        <TrendingDownIcon size={16} />
                       )}
+                      {data.searchVolumeTrend.yearly
+                        .toLocaleString(navigator.language)
+                        .replace("-", "")}
                       %
-                    </span>
+                    </div>
                   </Tooltip>
                 ) : (
                   ""

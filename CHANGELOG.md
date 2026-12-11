@@ -1,5 +1,13 @@
 # SEOToolSuite Changelog
 
+## v10.1.0
+
+- Updated DataGrid for UI improvements and changes.
+- Updated DataGrid for filtering improvements.
+- Updated homepage for minor UI improvements and changes.
+- Other minor UI changes and fixes.
+- Updated packages.
+
 ## v10.0.0
 
 - Major design update for better user experience.

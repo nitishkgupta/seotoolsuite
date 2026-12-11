@@ -46,6 +46,7 @@ import {
   PlusIcon,
   RefreshCwIcon,
   TextSearchIcon,
+  TrendingDownIcon,
   TrendingUpIcon,
 } from "lucide-react";
 import { getDifficultyColor, getDifficultyText } from "@/utils/difficulty";
@@ -613,23 +614,31 @@ const RankedKeywordsTool = ({
         field: "searchIntent",
         headerName: "Intent",
         description: "Search Intent",
-        type: "string",
+        type: "singleSelect",
+        valueOptions: [
+          "Informational",
+          "Navigational",
+          "Commercial",
+          "Transactional",
+        ],
         display: "flex",
         flex: 1,
         minWidth: 80,
         maxWidth: 80,
         resizable: false,
-        align: "left",
-        headerAlign: "left",
+        align: "center",
+        headerAlign: "center",
         valueGetter: (_, row) =>
-          row.keyword_data.search_intent_info.main_intent,
+          row?.keyword_data?.search_intent_info?.main_intent
+            ? `${row.keyword_data.search_intent_info.main_intent.charAt(0).toUpperCase() + row.keyword_data.search_intent_info.main_intent.slice(1)}`
+            : null,
         renderCell: (params) => (
           <>
-            {typeof params.value !== "string" ? (
+            {typeof params?.value !== "string" ? (
               <div>N/A</div>
             ) : (
-              <div className="search-intent-badge flex w-full min-w-8 items-center justify-center rounded-md border border-b-2 border-sky-950/40 px-3 py-2">
-                {params.value === "informational" && (
+              <div>
+                {params.value === "Informational" && (
                   <Tooltip
                     content={
                       <div className="flex flex-col gap-1 p-1">
@@ -644,7 +653,7 @@ const RankedKeywordsTool = ({
                     <InfoIcon size={18} />
                   </Tooltip>
                 )}
-                {params.value === "navigational" && (
+                {params.value === "Navigational" && (
                   <Tooltip
                     content={
                       <div className="flex flex-col gap-1 p-1">
@@ -658,7 +667,7 @@ const RankedKeywordsTool = ({
                     <NavigationIcon size={18} />
                   </Tooltip>
                 )}
-                {params.value === "commercial" && (
+                {params.value === "Commercial" && (
                   <Tooltip
                     content={
                       <div className="flex flex-col gap-1 p-1">
@@ -673,7 +682,7 @@ const RankedKeywordsTool = ({
                     <BinocularsIcon size={18} />
                   </Tooltip>
                 )}
-                {params.value === "transactional" && (
+                {params.value === "Transactional" && (
                   <Tooltip
                     content={
                       <div className="flex flex-col gap-1 p-1">
@@ -709,25 +718,27 @@ const RankedKeywordsTool = ({
             {typeof params?.value !== "number" ? (
               <div>N/A</div>
             ) : (
-              <div className="flex flex-row flex-wrap items-center gap-1 py-2">
+              <div className="flex flex-row flex-wrap items-center gap-2 py-2">
                 {params.value.toLocaleString(navigator.language)}
                 {typeof params?.row?.keyword_data?.keyword_info
                   ?.search_volume_trend?.yearly === "number" &&
                 params.row.keyword_data?.keyword_info.search_volume_trend
                   .yearly !== 0 ? (
                   <Tooltip content="Search Volume Trend (Yearly)">
-                    <span
-                      className={`text-xs ${params.row.keyword_data?.keyword_info.search_volume_trend.yearly > 0 ? "text-green-500" : "text-red-500"}`}
+                    <div
+                      className={`flex flex-wrap items-center gap-1 text-xs ${params.row.keyword_data?.keyword_info.search_volume_trend.yearly > 0 ? "text-green-700/80" : "text-red-700/80"}`}
                     >
                       {params.row.keyword_data?.keyword_info.search_volume_trend
-                        .yearly > 0
-                        ? "+"
-                        : ""}
-                      {params.row.keyword_data?.keyword_info.search_volume_trend.yearly.toLocaleString(
-                        navigator.language,
+                        .yearly > 0 ? (
+                        <TrendingUpIcon size={14} />
+                      ) : (
+                        <TrendingDownIcon size={14} />
                       )}
+                      {params.row.keyword_data?.keyword_info.search_volume_trend.yearly
+                        .toLocaleString(navigator.language)
+                        .replace("-", "")}
                       %
-                    </span>
+                    </div>
                   </Tooltip>
                 ) : (
                   ""
@@ -781,14 +792,15 @@ const RankedKeywordsTool = ({
       {
         field: "positionChange",
         headerName: "Position Change",
-        type: "string",
+        type: "singleSelect",
+        valueOptions: ["New", "Up", "Down"],
         valueGetter: (_, row) => {
           const rankChanges = row.ranked_serp_element.serp_item.rank_changes;
 
           if (rankChanges.is_new) return "New";
           if (rankChanges.is_up) return "Up";
           if (rankChanges.is_down) return "Down";
-          return "";
+          return null;
         },
       },
       {
@@ -1003,7 +1015,7 @@ const RankedKeywordsTool = ({
         description: "SEO Difficulty",
         type: "number",
         align: "center",
-        headerAlign: "left",
+        headerAlign: "center",
         display: "flex",
         flex: 1,
         minWidth: 64,
@@ -1417,8 +1429,6 @@ const RankedKeywordsTool = ({
             </div>
             <div className="max-h-full overflow-auto p-4">
               <DataGrid
-                showCellVerticalBorder
-                showColumnVerticalBorder
                 rows={data.keywords}
                 columns={tableColumns}
                 initialState={dataGridInitialState}
@@ -1428,6 +1438,11 @@ const RankedKeywordsTool = ({
                 onPaginationModelChange={onDataGridPaginationModelChange}
                 checkboxSelection
                 slotProps={dataGridSlotProps}
+                getRowClassName={(params) =>
+                  params.indexRelativeToCurrentPage % 2 === 0
+                    ? ""
+                    : "bg-black/2"
+                }
               />
               <div className="mt-4 w-full text-center text-base text-black/70">
                 Showing {offset + 1}-{offset + data.keywords.length} results of{" "}

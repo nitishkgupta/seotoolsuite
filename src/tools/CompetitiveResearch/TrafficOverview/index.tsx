@@ -569,7 +569,7 @@ const TrafficOverviewTool = ({
                     0 && (
                     <Tooltip content="Compared To Previous Month">
                       <span
-                        className={`text-sm font-medium ${latestRankOverviewData.metrics.organic.etv - secondLatestRankOverviewData.metrics.organic.etv > 0 ? "text-green-500" : "text-red-500"}`}
+                        className={`text-sm font-medium ${latestRankOverviewData.metrics.organic.etv - secondLatestRankOverviewData.metrics.organic.etv > 0 ? "text-green-700" : "text-red-700"}`}
                       >
                         {latestRankOverviewData.metrics.organic.etv -
                           secondLatestRankOverviewData.metrics.organic.etv >
@@ -604,7 +604,7 @@ const TrafficOverviewTool = ({
                     0 && (
                     <Tooltip content="Compared To Previous Month">
                       <span
-                        className={`text-sm font-medium ${latestRankOverviewData.metrics.organic.count - secondLatestRankOverviewData.metrics.organic.count > 0 ? "text-green-500" : "text-red-500"}`}
+                        className={`text-sm font-medium ${latestRankOverviewData.metrics.organic.count - secondLatestRankOverviewData.metrics.organic.count > 0 ? "text-green-700" : "text-red-700"}`}
                       >
                         {latestRankOverviewData.metrics.organic.count -
                           secondLatestRankOverviewData.metrics.organic.count >
@@ -644,7 +644,7 @@ const TrafficOverviewTool = ({
                     0 && (
                     <Tooltip content="Compared To Previous Month">
                       <span
-                        className={`text-sm font-medium ${latestRankOverviewData.metrics.organic.estimated_paid_traffic_cost - secondLatestRankOverviewData.metrics.organic.estimated_paid_traffic_cost > 0 ? "text-green-500" : "text-red-500"}`}
+                        className={`text-sm font-medium ${latestRankOverviewData.metrics.organic.estimated_paid_traffic_cost - secondLatestRankOverviewData.metrics.organic.estimated_paid_traffic_cost > 0 ? "text-green-700" : "text-red-700"}`}
                       >
                         {latestRankOverviewData.metrics.organic
                           .estimated_paid_traffic_cost -
@@ -872,7 +872,7 @@ const TrafficOverviewTool = ({
                     0 && (
                     <Tooltip content="Compared To Previous Month">
                       <span
-                        className={`text-sm font-medium ${latestRankOverviewData.metrics.paid.etv - secondLatestRankOverviewData.metrics.paid.etv > 0 ? "text-green-500" : "text-red-500"}`}
+                        className={`text-sm font-medium ${latestRankOverviewData.metrics.paid.etv - secondLatestRankOverviewData.metrics.paid.etv > 0 ? "text-green-700" : "text-red-700"}`}
                       >
                         {latestRankOverviewData.metrics.paid.etv -
                           secondLatestRankOverviewData.metrics.paid.etv >
@@ -907,7 +907,7 @@ const TrafficOverviewTool = ({
                     0 && (
                     <Tooltip content="Compared To Previous Month">
                       <span
-                        className={`text-sm font-medium ${latestRankOverviewData.metrics.paid.count - secondLatestRankOverviewData.metrics.paid.count > 0 ? "text-green-500" : "text-red-500"}`}
+                        className={`text-sm font-medium ${latestRankOverviewData.metrics.paid.count - secondLatestRankOverviewData.metrics.paid.count > 0 ? "text-green-700" : "text-red-700"}`}
                       >
                         {latestRankOverviewData.metrics.paid.count -
                           secondLatestRankOverviewData.metrics.paid.count >
@@ -946,7 +946,7 @@ const TrafficOverviewTool = ({
                     0 && (
                     <Tooltip content="Compared To Previous Month">
                       <span
-                        className={`text-sm font-medium ${latestRankOverviewData.metrics.paid.estimated_paid_traffic_cost - secondLatestRankOverviewData.metrics.paid.estimated_paid_traffic_cost > 0 ? "text-green-500" : "text-red-500"}`}
+                        className={`text-sm font-medium ${latestRankOverviewData.metrics.paid.estimated_paid_traffic_cost - secondLatestRankOverviewData.metrics.paid.estimated_paid_traffic_cost > 0 ? "text-green-700" : "text-red-700"}`}
                       >
                         {latestRankOverviewData.metrics.paid
                           .estimated_paid_traffic_cost -

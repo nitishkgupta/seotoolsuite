@@ -172,7 +172,7 @@ const Sidebar = () => {
           <Tooltip content="Settings">
             <Link
               href="/account/settings"
-              className={`flex items-center gap-1 rounded-md border-2 border-b-3 border-sky-950/40 px-2 py-2 text-black/80 transition hover:bg-sky-950/10 active:scale-95 active:duration-75 ${isSettingsPageActive ? "bg-sky-950/10!" : ""}`}
+              className={`flex items-center gap-1 rounded-md border border-b-2 border-sky-950/40 px-2 py-2 text-black/80 transition hover:bg-sky-950/10 active:scale-95 active:duration-75 ${isSettingsPageActive ? "bg-sky-950/10!" : ""}`}
             >
               <SettingsIcon size={24} />
             </Link>
@@ -182,7 +182,7 @@ const Sidebar = () => {
               href="https://tally.so/r/rjeJlv"
               rel="nofollow"
               target="_blank"
-              className={`flex items-center gap-1 rounded-md border-2 border-b-3 border-sky-950/40 px-2 py-2 text-black/80 transition hover:bg-sky-950/10 active:scale-95 active:duration-75`}
+              className={`flex items-center gap-1 rounded-md border border-b-2 border-sky-950/40 px-2 py-2 text-black/80 transition hover:bg-sky-950/10 active:scale-95 active:duration-75`}
             >
               <FaceSlightlySmilingPlusIcon size={24} />
             </Link>

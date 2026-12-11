@@ -165,7 +165,7 @@ const BulkDRCheckerTool = () => {
         description: "Ahrefs Domain Rating",
         type: "number",
         align: "center",
-        headerAlign: "left",
+        headerAlign: "center",
         minWidth: 64,
         maxWidth: 80,
         resizable: false,
@@ -326,8 +326,6 @@ const BulkDRCheckerTool = () => {
               <div className="max-h-full overflow-auto p-4">
                 <DataGrid
                   apiRef={dataGridRef}
-                  showCellVerticalBorder
-                  showColumnVerticalBorder
                   columns={tableColumns}
                   initialState={dataGridInitialState}
                   showToolbar
@@ -336,6 +334,11 @@ const BulkDRCheckerTool = () => {
                   onPaginationModelChange={onDataGridPaginationModelChange}
                   checkboxSelection
                   slotProps={dataGridSlotProps}
+                  getRowClassName={(params) =>
+                    params.indexRelativeToCurrentPage % 2 === 0
+                      ? ""
+                      : "bg-black/2"
+                  }
                 />
               </div>
             </div>

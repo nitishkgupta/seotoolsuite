@@ -559,19 +559,19 @@ const TopPagesTool = ({
           return (
             <div className="flex flex-wrap items-center gap-2 py-2">
               <Tooltip content="New Keywords">
-                <div className="flex items-center gap-0.5 text-sm font-medium text-green-700">
+                <div className="flex items-center gap-0.5 text-sm text-green-700">
                   <PlusIcon size={14} />
                   {(organic.is_new ?? 0).toLocaleString(navigator.language)}
                 </div>
               </Tooltip>
               <Tooltip content="Keywords Moved Up">
-                <div className="flex items-center gap-0.5 text-sm font-medium text-green-500">
+                <div className="flex items-center gap-0.5 text-sm text-green-500">
                   <ChevronUpIcon size={14} />
                   {(organic.is_up ?? 0).toLocaleString(navigator.language)}
                 </div>
               </Tooltip>
               <Tooltip content="Keywords Moved Down">
-                <div className="flex items-center gap-0.5 text-sm font-medium text-red-500">
+                <div className="flex items-center gap-0.5 text-sm text-red-500">
                   <ChevronDownIcon size={14} />
                   {(organic.is_down ?? 0).toLocaleString(navigator.language)}
                 </div>
@@ -876,8 +876,6 @@ const TopPagesTool = ({
             </div>
             <div className="max-h-full overflow-auto p-4">
               <DataGrid
-                showCellVerticalBorder
-                showColumnVerticalBorder
                 rows={data.pages}
                 columns={tableColumns}
                 initialState={dataGridInitialState}
@@ -887,6 +885,11 @@ const TopPagesTool = ({
                 onPaginationModelChange={onDataGridPaginationModelChange}
                 checkboxSelection
                 slotProps={dataGridSlotProps}
+                getRowClassName={(params) =>
+                  params.indexRelativeToCurrentPage % 2 === 0
+                    ? ""
+                    : "bg-black/2"
+                }
               />
               <div className="mt-4 w-full text-center text-base text-black/70">
                 Showing {offset + 1}-{offset + data.pages.length} results of{" "}

@@ -63,11 +63,11 @@ const HomeHeader = () => {
           </Link>
         </div>
         <div
-          className={`absolute top-full left-0 z-20 hidden w-full flex-col gap-4 border-t-2 border-b-2 border-slate-200 bg-white p-4 shadow-md shadow-black/5 md:relative md:ml-7 md:flex md:w-fit md:flex-row md:items-center md:border-none md:p-0 md:shadow-none ${isMobileMenuOpen ? "flex!" : ""}`}
+          className={`absolute top-full left-0 z-20 hidden w-full flex-col gap-4 border-t-2 border-b-2 border-slate-200 bg-white p-4 shadow-md shadow-black/5 md:relative md:ml-10 md:flex md:w-fit md:flex-row md:items-center md:border-none md:p-0 md:shadow-none ${isMobileMenuOpen ? "flex!" : ""}`}
         >
           <Dropdown
             placement="bottom-start"
-            className="w-full border-2 border-b-3 border-slate-200 md:w-auto"
+            className="w-full border border-b-2 border-slate-200 md:w-auto"
           >
             <DropdownTrigger>
               <button
@@ -181,7 +181,7 @@ const HomeHeader = () => {
           </Dropdown>
           <Dropdown
             placement="bottom-start"
-            className="border-2 border-b-3 border-slate-200"
+            className="border border-b-2 border-slate-200"
           >
             <DropdownTrigger>
               <button className="flex cursor-pointer items-center gap-1">
@@ -228,11 +228,11 @@ const HomeHeader = () => {
             Pricing
           </Link>
         </div>
-        <div className="header-right ml-auto flex h-fit items-center gap-3">
+        <div className="header-right ml-auto flex h-fit items-stretch gap-3">
           <Link
             href="https://github.com/nitishkgupta/seotoolsuite"
             target="_blank"
-            className="hidden items-center gap-1 rounded-md border-2 border-b-3 border-sky-950 bg-white px-4 py-2 text-sm font-medium text-sky-950 transition hover:scale-105 active:scale-95 md:flex lg:text-base"
+            className="hidden items-center gap-1 rounded-md border border-b-2 border-sky-950 bg-white px-4 py-2 text-sm font-medium text-sky-950 transition hover:scale-105 active:scale-95 md:flex lg:text-base"
           >
             <Image
               src="/assets/images/github-icon.svg"
@@ -244,7 +244,7 @@ const HomeHeader = () => {
           </Link>
           <Link
             href="/tools"
-            className="block rounded-md border-2 border-b-3 border-black/80 bg-sky-950 px-3 py-1.5 text-sm font-medium text-white transition hover:scale-105 active:scale-95 lg:px-4 lg:py-2 lg:text-base"
+            className="block rounded-md border border-b-2 border-black/80 bg-sky-950 px-3 py-1.5 text-sm font-medium text-white transition hover:scale-105 active:scale-95 lg:px-4 lg:py-2 lg:text-base"
           >
             Get Started
           </Link>
